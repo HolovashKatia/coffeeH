@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Меню</title>
+  <style>
+    body {
+      background: #f7f3ee;
+      margin: 0;
+      font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+    }
+    .header {
+      background: #4b2e1e;
+      color: #fff;
+      padding: 24px 0 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+    .header nav {
+      margin-right: 32px;
+    }
+    .header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 1.2rem;
+    }
+    main {
+      padding: 32px 0 0 0;
+    }
+    h2 {
+      margin-left: 16px;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .menu-block {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      max-width: 1200px;
+      margin: 48px auto 0 auto;
+      padding: 32px 24px 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .menu-title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .menu-filters {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .menu-filters label {
+      font-size: 1.1rem;
+      margin-right: 8px;
+    }
+    .menu-filters select, .menu-filters input[type="text"] {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    .menu-cards {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      width: 300px;
+      padding: 32px 16px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.2s;
+      margin-bottom: 24px;
+    }
+    .menu-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    .menu-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .menu-card p {
+      margin: 0 0 14px 0;
+      color: #444;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .menu-card .price {
+      font-weight: bold;
+      color: #7c4d03;
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .product-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .product-actions input[type="number"] {
+      width: 50px;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .product-actions button {
+      background: #4b2e1e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .product-actions button:hover {
+      background: #7c4d03;
+    }
+    @media (max-width: 1000px) {
+      .menu-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      .menu-card {
+        width: 90vw;
+        max-width: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>CoffeeHouse</h1>
+    <nav>
+      <a href="index.html">Головна</a>
+      <a href="menu.html">Меню</a>
+      <a href="cart.html">Кошик</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Меню</h2>
+    <section class="menu-block">
+      <div class="menu-title">Наші напої та десерти</div>
+      <div class="menu-filters">
+        <label for="category">Категорія:</label>
+        <select id="category">
+          <option value="all">Усі</option>
+          <option value="кава">Кава</option>
+          <option value="чай">Чай</option>
+          <option value="матча">Матча</option>
+          <option value="десерти">Десерти</option>
+        </select>
+        <input type="text" id="search" placeholder="Пошук по назві...">
+      </div>
+      <div class="menu-cards" id="menu-cards">
+        <!-- Картки генеруються JS -->
+      </div>
+    </section>
+  </main>
+  <script src="menu.js"></script>
+</body>
+</html>

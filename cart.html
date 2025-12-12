@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Кошик</title>
+  <style>
+    body { background: #f7f3ee; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; margin: 0; }
+    .header {
+      background: #4b2e1e;
+      color: #fff;
+      padding: 24px 0 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+    .header nav {
+      margin-right: 32px;
+    }
+    .header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 1.2rem;
+    }
+    .cart-container { max-width: 700px; margin: 40px auto; background: #fff; border-radius: 18px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 32px; }
+    h2 { text-align: center; }
+    .cart-item { display: flex; align-items: center; gap: 24px; border-bottom: 1px solid #eee; padding: 16px 0; }
+    .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+    .cart-item-title { font-weight: bold; font-size: 1.1rem; }
+    .cart-item-qty { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .cart-item-qty input[type="number"] { width: 50px; padding: 4px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem; text-align: center; }
+    .remove-btn { background: #c0392b; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 1rem; cursor: pointer; margin-left: 16px; }
+    .remove-btn:hover { background: #e74c3c; }
+    .cart-summary { margin-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+    .cart-total { font-size: 1.2rem; font-weight: bold; }
+    .order-btn { background: #4b2e1e; color: #fff; border: none; border-radius: 8px; padding: 12px 28px; font-size: 1.1rem; cursor: pointer; transition: background 0.2s; }
+    .order-btn:hover { background: #7c4d03; }
+    .empty { text-align: center; color: #888; margin: 40px 0; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>CoffeeHouse</h1>
+    <nav>
+      <a href="index.html">Головна</a>
+      <a href="menu.html">Меню</a>
+      <a href="cart.html">Кошик</a>
+    </nav>
+  </header>
+  <div class="cart-container">
+    <h2>Ваш кошик</h2>
+    <div id="cart-list"></div>
+    <div class="cart-summary" id="cart-summary" style="display:none;">
+      <div class="cart-total" id="cart-total"></div>
+      <button class="order-btn" id="order-btn">Оформити замовлення</button>
+    </div>
+  </div>
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartList = document.getElementById('cart-list');
+      const cartTotal = document.getElementById('cart-total');
+      const cartSummary = document.getElementById('cart-summary');
+      if (cart.length === 0) {
+        cartList.innerHTML = '<div class="empty">Кошик порожній</div>';
+        cartSummary.style.display = 'none';
+        return;
+      }
+      let total = 0;
+      cartList.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-item" data-idx="${idx}">
+            <img src="${item.img}" alt="${item.title}">
+            <div>
+              <div class="cart-item-title">${item.title}</div>
+              <div>${item.price} грн x
+                <input type="number" min="1" value="${item.qty}" class="qty-input">
+              </div>
+            </div>
+            <div class="cart-item-qty">${item.price * item.qty} грн
+              <button class="remove-btn">Видалити</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      cartTotal.textContent = 'Сума замовлення: ' + total + ' грн';
+      cartSummary.style.display = 'flex';
+
+      // Зміна кількості
+      document.querySelectorAll('.qty-input').forEach((input, i) => {
+        input.addEventListener('change', function() {
+          let cart = JSON.parse(localStorage.getItem('cart')) || [];
+          let val = parseInt(this.value);
+          if (val < 1) val = 1;
+          cart[i].qty = val;
+          localStorage.setItem('cart', JSON.stringify(cart));
+          renderCart();
+        });
+      });
+
+      // Видалення товару
+      document.querySelectorAll('.remove-btn').forEach((btn, i) => {
+        btn.addEventListener('click', function() {
+          let cart = JSON.parse(localStorage.getItem('cart')) || [];
+          cart.splice(i, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          renderCart();
+        });
+      });
+    }
+
+    // Обробка оформлення замовлення
+    document.addEventListener('DOMContentLoaded', function() {
+      renderCart();
+      document.getElementById('order-btn').onclick = function() {
+        alert('Дякуємо за замовлення! Наш менеджер звʼяжеться з вами найближчим часом.');
+        localStorage.removeItem('cart');
+        renderCart();
+      };
+    });
+  </script>
+</body>
+</html>
